@@ -1,6 +1,6 @@
 namespace async_executor;
 import std;
-import .internal.core;
+import .internal.async_executor_core;
 
 struct Executor {
     head:         i64     = 0,
@@ -21,7 +21,7 @@ fn spawn_ready(ex: Executor&, task_id: i64) -> i64 {
     if task_id <= 0 { return 1; }
     if ex.ready >= 32 { return 2; }
     ex.queue[ex.tail] = task_id;
-    ex.tail = core::ring_next(ex.tail);
+    ex.tail = async_executor_core::ring_next(ex.tail);
     ex.ready += 1;
     return 0;
 }
@@ -29,10 +29,10 @@ fn spawn_ready(ex: Executor&, task_id: i64) -> i64 {
 fn run_ready(ex: Executor&, budget: i64, ran: i64&) -> i64 {
     ran = 0;
     if budget < 1 { return 1; }
-    let todo = core::min_i64(ex.ready, budget);
+    let todo = async_executor_core::min_i64(ex.ready, budget);
     for i in todo {
         ex.last_task_id = ex.queue[ex.head];
-        ex.head = core::ring_next(ex.head);
+        ex.head = async_executor_core::ring_next(ex.head);
         ex.ready -= 1;
         ex.completed += 1;
         ran += 1;
