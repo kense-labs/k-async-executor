@@ -1,6 +1,6 @@
 # k-async-executor
 
-K0159 · 自定义执行器 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0159 · 自定义执行器 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 带时间片预算的自定义 FIFO 任务执行器，每轮最多执行 budget 个就绪任务并精确累计完成数，拒绝非正预算。
 
@@ -11,7 +11,7 @@ K0159 · 自定义执行器 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import async_executor;`：
 
 ```sh
-k add kense-labs/k-async-executor --version "^0.1.0"
+k add kense-labs/k-async-executor --version "^0.1.1"
 k lock
 k audit
 ```
