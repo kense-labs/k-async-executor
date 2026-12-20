@@ -17,5 +17,14 @@ fn main() {
 
     // 03: idle executor runs 0 tasks cleanly
     assert(async_executor::run_ready(ex, 2, ran) == 0 && ran == 0);
+
+    // 04: ready queue full diagnostic
+    var ex2 = async_executor::Executor { .. };
+    for i in 32 {
+        assert(async_executor::spawn_ready(ex2, i + 1) == 0);
+    }
+    let rc_full = async_executor::spawn_ready(ex2, 99);
+    assert(rc_full == 2 && async_executor::executor_diagnostic(rc_full) == "ready queue full");
+    assert(async_executor::executor_diagnostic(0) == "ok");
     print("E2E OK");
 }
