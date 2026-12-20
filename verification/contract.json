@@ -1,0 +1,8 @@
+{
+  "scope": "带时间片预算的自定义 FIFO 任务执行器，每轮最多执行 budget 个就绪任务并精确累计完成数，拒绝非正预算。",
+  "domain": "就绪任务数 0..5 与执行预算 -1..4 的全组合，核对预算校验、执行数等于 min(ready, budget) 与剩余队列守恒。",
+  "mutant": [
+    "if budget < 1 { return 1; }",
+    "if budget < 0 { return 1; }"
+  ]
+}
