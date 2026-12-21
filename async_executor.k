@@ -11,27 +11,27 @@ struct Executor {
     queue:        i64[32] = [0; 32],
 }
 
-fn executor_diagnostic(rc: i64) -> const u8[:] {
+inline fn executor_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid budget or task id"; }
     return "ready queue full";
 }
 
-fn spawn_ready(ex: Executor&, task_id: i64) -> i64 {
+inline fn spawn_ready(ex: Executor&, task_id: i64) -> i64 {
     if task_id <= 0 { return 1; }
     if ex.ready >= 32 { return 2; }
-    ex.queue[ex.tail] = task_id;
+    ex.queue[(ex.tail) & 31] = task_id;
     ex.tail = async_executor_core::ring_next(ex.tail);
     ex.ready += 1;
     return 0;
 }
 
-fn run_ready(ex: Executor&, budget: i64, ran: i64&) -> i64 {
+inline fn run_ready(ex: Executor&, budget: i64, ran: i64&) -> i64 {
     ran = 0;
     if budget < 1 { return 1; }
     let todo = async_executor_core::min_i64(ex.ready, budget);
     for i in todo {
-        ex.last_task_id = ex.queue[ex.head];
+        ex.last_task_id = ex.queue[(ex.head) & 31];
         ex.head = async_executor_core::ring_next(ex.head);
         ex.ready -= 1;
         ex.completed += 1;
