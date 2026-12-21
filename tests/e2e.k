@@ -26,5 +26,11 @@ fn main() {
     let rc_full = async_executor::spawn_ready(ex2, 99);
     assert(rc_full == 2 && async_executor::executor_diagnostic(rc_full) == "ready queue full");
     assert(async_executor::executor_diagnostic(0) == "ok");
+
+    // 05: run_until_idle, ready_count, completed_count, is_idle, reset
+    assert(async_executor::ready_count(ex2) == 32 && !async_executor::is_idle(ex2));
+    assert(async_executor::run_until_idle(ex2) == 32 && async_executor::is_idle(ex2) && async_executor::completed_count(ex2) == 32 && ex2.last_task_id == 32);
+    async_executor::reset(ex2);
+    assert(async_executor::is_idle(ex2) && async_executor::completed_count(ex2) == 0 && ex2.last_task_id == -1);
     print("E2E OK");
 }

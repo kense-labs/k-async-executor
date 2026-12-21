@@ -2,6 +2,14 @@
 
 All notable changes to `k-async-executor` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `run_until_idle`, `ready_count`, `completed_count`, `is_idle`, and `reset` to `async_executor`.
+
+### Changed
+- Optimized `run_ready` to advance ring indices in O(1) instead of looping per task.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

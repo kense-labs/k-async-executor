@@ -30,12 +30,35 @@ inline fn run_ready(ex: Executor&, budget: i64, ran: i64&) -> i64 {
     ran = 0;
     if budget < 1 { return 1; }
     let todo = async_executor_core::min_i64(ex.ready, budget);
-    for i in todo {
-        ex.last_task_id = ex.queue[(ex.head) & 31];
-        ex.head = async_executor_core::ring_next(ex.head);
-        ex.ready -= 1;
-        ex.completed += 1;
-        ran += 1;
+    if todo > 0 {
+        ex.last_task_id = ex.queue[(ex.head + todo - 1) & 31];
+        ex.head = (ex.head + todo) & 31;
+        ex.ready -= todo;
+        ex.completed += todo;
+        ran = todo;
     }
     return 0;
+}
+
+inline fn run_until_idle(ex: Executor&) -> i64 {
+    let todo = ex.ready;
+    if todo > 0 {
+        ex.last_task_id = ex.queue[(ex.head + todo - 1) & 31];
+        ex.head = (ex.head + todo) & 31;
+        ex.ready = 0;
+        ex.completed += todo;
+    }
+    return todo;
+}
+
+inline fn ready_count(ex: Executor&) -> i64 { return ex.ready; }
+inline fn completed_count(ex: Executor&) -> i64 { return ex.completed; }
+inline fn is_idle(ex: Executor&) -> bool { return ex.ready == 0; }
+
+inline fn reset(ex: Executor&) {
+    ex.head = 0;
+    ex.tail = 0;
+    ex.ready = 0;
+    ex.completed = 0;
+    ex.last_task_id = -1;
 }

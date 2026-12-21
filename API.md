@@ -3,8 +3,14 @@
 建议导入名为 `async_executor`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-run_ready(input, options) -> Result
-executor_diagnostic(error) -> Diagnostic
+spawn_ready(ex: Executor&, task_id: i64) -> i64
+run_ready(ex: Executor&, budget: i64, ran: i64&) -> i64
+run_until_idle(ex: Executor&) -> i64
+ready_count(ex: Executor&) -> i64
+completed_count(ex: Executor&) -> i64
+is_idle(ex: Executor&) -> bool
+reset(ex: Executor&)
+executor_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

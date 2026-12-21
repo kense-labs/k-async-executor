@@ -25,4 +25,12 @@ fn main() {
             k += 1;
         }
     }
+    var ex2 = async_executor::Executor { .. };
+    let _ = async_executor::spawn_ready(ex2, 11);
+    let _ = async_executor::spawn_ready(ex2, 22);
+    let ex_ok = async_executor::ready_count(ex2) == 2 && !async_executor::is_idle(ex2)
+        && async_executor::run_until_idle(ex2) == 2 && async_executor::is_idle(ex2)
+        && async_executor::completed_count(ex2) == 2 && ex2.last_task_id == 22;
+    async_executor::reset(ex2);
+    law(k, true, ex_ok, ex_ok && async_executor::is_idle(ex2) && async_executor::completed_count(ex2) == 0);
 }
