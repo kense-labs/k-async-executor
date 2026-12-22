@@ -4,5 +4,12 @@
   "mutant": [
     "if budget < 1 { return 1; }",
     "if budget < 0 { return 1; }"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 31,
+    "prefix": 30,
+    "previousFull": 30,
+    "previousSource": "d9704b8b8e072cf879b094e5778807f31291ed85",
+    "preservedRowsSha256": "b3c132a5251699c59244dd05efaa2d1d7717df5f0e9244f14aa04274385e4f9d"
+  }
 }
